@@ -103,7 +103,6 @@ body{background:linear-gradient(125deg,#f9fcff,#eff6fa 36%,#fcf5ec 72%,#f7fafd);
 .gift-bow{position:absolute;left:50%;top:-1px;transform:translateZ(6px)}
 .gift-bow:before,.gift-bow:after{content:'';position:absolute;bottom:-2px;width:43px;height:25px;border:6px solid #e8b745;box-shadow:inset 1px 2px 2px #a67021,0 1px 1px #fff3ae;border-radius:65% 70% 12% 65%;transform-origin:100% 100%;transform:rotate(18deg);right:0}
 .gift-bow:after{left:0;transform-origin:0 100%;transform:scaleX(-1) translateX(-100%) rotate(18deg)}
-.gift-piece{position:absolute;left:0;top:0;width:8px;height:13px;border-radius:2px}
 html{overflow-x:clip}
 
 /* Lacquered wrapping and rounded gold-edged lid. */
@@ -283,13 +282,6 @@ paint();
    const timing={duration:840,easing:'cubic-bezier(.16,.76,.22,1)',fill:'both'};
    play(model.querySelector('.gift-lid'),[{transform:'translateY(-4px) scale(1.055)'},{transform:'translate3d(35px,-135px,15px) rotateZ(25deg)',opacity:0}],{...timing,duration:560});
    play(model.querySelector('.gift-shell'),[{opacity:1},{opacity:0,transform:'scale(.64) translateY(28px)'}],{...timing,duration:440});
-   for(let i=0;i<42;i++){
-     const piece=document.createElement('i');piece.className='gift-piece';
-     piece.style.background=['#cc3842','#e1b14f','#75a99e','#efb79e'][i%4];stage.append(piece);
-     const angle=i*2.4, radius=Math.min(innerWidth*.45,235)*(.58+(i%7)/12);
-     const x=Math.cos(angle)*radius,y=Math.sin(angle)*radius-62;
-     play(piece,[{transform:'scale(.35)'},{offset:.48,transform:'translate('+x+'px,'+y+'px) rotate('+i*13+'deg)'},{transform:'translate('+x*1.22+'px,'+(y+130)+'px) rotate('+i*23+'deg)',opacity:0}],{duration:940+i%6*42,fill:'both'});
-   }
    cards.forEach((card,i)=>{
      const r=card.getBoundingClientRect();
      const dx=point.left-r.left-r.width/2,dy=point.top-r.top-r.height/2;
